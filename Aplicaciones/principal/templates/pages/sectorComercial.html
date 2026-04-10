@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Sector Comercial{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <img class="hero-bg" src='{% static "images/sector1.jpg" %}' alt="Sector Comercial">
+    <div class="container hero-content">
+        <span class="section-tag">Sector comercial</span>
+        <h1>Limpieza para <span>centros comerciales</span></h1>
+        <p>Zonas comunes, plazoletas de comidas, pasillos y baños. Garantizamos espacios impecables para tus clientes.</p>
+        <div class="hero-badge"><i class="fas fa-store"></i> Comercio — Oficinas — Plazoletas</div>
+    </div>
+</section>
+
+<section class="py-5" style="background:#f8f9fa;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <span class="section-tag">Lo que ofrecemos</span>
+                <h2 class="section-title mt-2">Servicio para el <span style="color:#25d366;">sector comercial</span></h2>
+                <p style="color:#555; line-height:1.9; font-size:.97rem;">
+                    Garantizamos una correcta limpieza y desinfección en zonas comunes tales como plazoletas de
+                    comidas, ejecutando diariamente labores de mantenimiento, recolección de residuos sólidos,
+                    removiendo residuos de grasa de las superficies, polvo y demás partículas, pasillos y baños,
+                    logrando la desinfección que se requiere para estos lugares.
+                </p>
+                <p style="color:#555; line-height:1.9; font-size:.97rem;">
+                    Nosotros entendemos que sus clientes son nuestros clientes. Nos enfocamos en los puntos clave:
+                    plazoletas limpias, sanitización de baños, mantenimiento de pisos y zonas comunes.
+                </p>
+                <a href="{% url 'cotizar' %}" class="btn-cta-white mt-3 d-inline-block">
+                    <i class="fas fa-calculator mr-2"></i>Cotizar este servicio
+                </a>
+            </div>
+            <div class="col-lg-6">
+                <img src='{% static "images/sector1.jpg" %}' alt="Sector Comercial"
+                     style="width:100%; height:380px; object-fit:cover; border-radius:20px; box-shadow:0 12px 40px rgba(0,0,0,.12);">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-2"><span class="section-tag">Nuestros servicios</span></div>
+        <h2 class="section-title text-center">¿Qué incluye?</h2>
+        <p class="section-subtitle text-center">Todo lo que necesitas para mantener tu espacio comercial perfecto</p>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-green"><i class="fas fa-broom"></i></div>
+                    <h5>Limpieza de pisos</h5>
+                    <p>Barrido, trapeado y desinfección de pisos en todas las áreas comunes con productos certificados.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-blue"><i class="fas fa-restroom"></i></div>
+                    <h5>Sanitización de baños</h5>
+                    <p>Limpieza profunda y desinfección de baños con protocolos de higiene y reposición de insumos.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-orange"><i class="fas fa-trash-alt"></i></div>
+                    <h5>Gestión de residuos</h5>
+                    <p>Recolección y clasificación de residuos sólidos según normativas ambientales vigentes.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-purple"><i class="fas fa-utensils"></i></div>
+                    <h5>Plazoleta de comidas</h5>
+                    <p>Limpieza de mesas, sillas y pisos en plazoletas. Remoción de grasa y desinfección continua.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-teal"><i class="fas fa-wind"></i></div>
+                    <h5>Vidrios y fachadas</h5>
+                    <p>Limpieza de vitrinas, ventanales y superficies de vidrio para una imagen impecable.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-red"><i class="fas fa-shield-alt"></i></div>
+                    <h5>Desinfección profunda</h5>
+                    <p>Aplicación de productos desinfectantes en puntos de mayor contacto y tráfico.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-strip">
+    <div class="container">
+        <h2>¿Tu local necesita este servicio?</h2>
+        <p>Solicita una cotización gratuita y personalizada para tu espacio comercial.</p>
+        <a href="{% url 'cotizar' %}" class="btn-cta-white"><i class="fas fa-paper-plane mr-2"></i>Cotizar ahora</a>
+        <a href="{% url 'nuestrosServicios' %}" class="btn-cta-outline"><i class="fas fa-arrow-left mr-2"></i>Ver otros sectores</a>
+    </div>
+</section>
+
+{% endblock %}

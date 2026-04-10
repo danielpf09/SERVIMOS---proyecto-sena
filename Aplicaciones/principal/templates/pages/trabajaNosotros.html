@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Trabaja con Nosotros{% endblock %}
+
+{% block content %}
+
+<center><img src='{% static "images/trabaja.jpg" %}' style="width:100%"></center>
+<br>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="container-fluid">
+            <h4>Forma parte de la nueva generación de limpieza</h4><br>
+            <p style="color:black;">
+                ¡Servimos! ha desarrollado un sistema de trabajo que busca mejorar la calidad de vida
+                de nuestros profesionales de servicio. Sal de la informalidad y disfruta de un empleo digno y formal.<br><br>
+                Si eres un profesional de limpieza o jardinería y deseas unirte a nuestro equipo,
+                llena el siguiente formulario y sube tu hoja de vida en archivo PDF.
+            </p>
+            <div class="card">
+                <div class="card-body">
+                    {% load crispy_forms_tags %}
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <button type="submit" class="btn btn-primary">Aceptar</button>
+                    </form>
+                </div>
+            </div>
+            <br>
+            <i class="fas fa-phone-alt"></i> 018000-00001<br><br>
+            <i class="far fa-clock"></i> Lunes a Viernes de 8:00 a.m. a 5:00 p.m.<br><br>
+            <i class="far fa-envelope"></i> <a href="mailto:servimospopayan@gmail.com">servimospopayan@gmail.com</a><br><br>
+            <i style="font-size:25px" class="fab fa-whatsapp"></i> (+57) 301-5566082
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h2 style="color:blue" class="text--light text--blue_drk1 margin--b1">
+                    Algunos de <br><strong>nuestros beneficios son:</strong>
+                </h2>
+                <div class="card-body">
+                    <ul>
+                        <li>Contrato formal a término indefinido</li>
+                        <li>Todas las prestaciones sociales y seguridad social de ley</li>
+                        <li>Buen trato personal</li>
+                        <li>Pagos quincenales cumplidos</li>
+                        <li>Plan de datos</li>
+                        <li>Opción de ingresos adicionales por bonificación</li>
+                        <li>Jornada de trabajo de 8 horas diarias</li>
+                        <li>Más tiempo con la familia (sin turnos nocturnos, dominicales ni festivos)</li>
+                        <li>Opción de formación y crecimiento</li>
+                        <li>Préstamos por libranza</li>
+                        <li>Facilidades para adquirir seguros de vida o exequiales</li>
+                        <li>Asesoría para adquisición de vivienda</li>
+                        <li>Opción de empleo para familiares</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br><br><br>
+
+{% endblock %}

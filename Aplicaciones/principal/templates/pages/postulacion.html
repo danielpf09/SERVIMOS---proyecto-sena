@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Postulación Exitosa{% endblock %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-lg-10 offset-lg-1">
+        <div class="card-body text-center">
+            <h1>¡Ya estás postulado para el servicio!</h1>
+            <br>
+            <p style="color:black">En unas horas recibirás en tu correo y perfil la confirmación de si fuiste elegido.</p>
+            <a href="{% url 'index' %}" class="btn btn-primary">Volver al inicio</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

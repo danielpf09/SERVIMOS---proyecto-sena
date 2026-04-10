@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Lista de Servicios{% endblock %}
+
+{% block content %}
+
+<section class="light">
+    <div class="container py-2">
+        <div class="h1 text-center text-dark" id="pageHeaderTitle">Lista de servicios a prestar</div>
+        <p style="color:black">Estos son algunos de los servicios que prestamos en los diferentes
+            <a style="color:blue" href="{% url 'nuestrosServicios' %}">sectores</a>.
+            Si tienes alguna duda nos puedes escribir por WhatsApp.
+        </p>
+        {% for servicio in servicios %}
+        <article class="postcard light blue">
+            <a class="postcard__img_link" href="#">
+                <img style="width:500px; height:400px" class="postcard__img" src='{{ servicio.imagen.url }}' alt="{{ servicio.titulo }}"/>
+            </a>
+            <div class="postcard__text t-dark">
+                <h1 style="color:blue">{{ servicio.titulo }}:</h1>
+                <div class="postcard__bar"></div>
+                <div style="color:black" class="postcard__preview-txt">{{ servicio.texto }}</div>
+                <br>
+                <label style="color:black; font-size:25px">Precio</label>
+                <h1 style="color:blue; font-size:25px">{{ servicio.precio }}</h1>
+                <br>
+                <a href="{% url 'cotizar' %}" class="btn btn-primary">Contratar</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

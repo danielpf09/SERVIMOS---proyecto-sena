@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Pago{% endblock %}
+
+{% block content %}
+
+<div class="card-body">
+    <div class="creditCardForm">
+        <div class="heading">
+            <center><h1>Pago del servicio</h1></center>
+        </div>
+        <div class="payment">
+            <div class="row">
+                <div class="col-lg-2"></div>
+                <div class="col-lg-8">
+                    <div class="card-body">
+                        {% load crispy_forms_tags %}
+                        <form method="POST">
+                            {% csrf_token %}
+                            {{ form|crispy }}
+                            <button type="submit" class="btn btn-primary">Aceptar</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-2"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

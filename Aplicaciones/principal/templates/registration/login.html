@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Iniciar Sesión{% endblock %}
+
+{% block extra_head %}
+<style>
+    .auth-wrapper {
+        min-height: calc(100vh - 140px);
+        display: flex;
+        align-items: stretch;
+    }
+    .auth-left {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 40px;
+        position: relative;
+        overflow: hidden;
+    }
+    .auth-left::before {
+        content: '';
+        position: absolute;
+        top: -80px; left: -80px;
+        width: 300px; height: 300px;
+        background: rgba(37,211,102,.08);
+        border-radius: 50%;
+    }
+    .auth-left::after {
+        content: '';
+        position: absolute;
+        bottom: -60px; right: -60px;
+        width: 250px; height: 250px;
+        background: rgba(37,211,102,.06);
+        border-radius: 50%;
+    }
+    .auth-left .brand-name {
+        color: #fff;
+        font-size: 2.8rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+        position: relative; z-index: 1;
+    }
+    .auth-left .brand-name span { color: #25d366; }
+    .auth-left .brand-tagline {
+        color: #aaa;
+        font-size: 1rem;
+        text-align: center;
+        max-width: 300px;
+        line-height: 1.7;
+        position: relative; z-index: 1;
+    }
+    .auth-left .features {
+        margin-top: 40px;
+        list-style: none;
+        padding: 0;
+        position: relative; z-index: 1;
+    }
+    .auth-left .features li {
+        color: #ccc;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.95rem;
+    }
+    .auth-left .features li i { color: #25d366; font-size: 1.1rem; }
+    .auth-right {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fa;
+        padding: 60px 40px;
+    }
+    .auth-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 48px 40px;
+        box-shadow: 0 10px 40px rgba(0,0,0,.1);
+        width: 100%;
+        max-width: 400px;
+    }
+    .auth-card h2 {
+        font-weight: 800;
+        color: #1a1a2e;
+        margin-bottom: 6px;
+        font-size: 1.8rem;
+    }
+    .auth-card .subtitle {
+        color: #888;
+        font-size: 0.9rem;
+        margin-bottom: 30px;
+    }
+    .auth-card .btn-primary {
+        background: linear-gradient(135deg, #25d366, #1da851);
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        font-weight: 600;
+        font-size: 1rem;
+        width: 100%;
+        transition: transform .2s, box-shadow .2s;
+    }
+    .auth-card .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(37,211,102,.4);
+    }
+    .auth-card .btn-danger {
+        background: transparent;
+        border: 2px solid #dc3545;
+        color: #dc3545;
+        border-radius: 8px;
+        padding: 11px;
+        font-weight: 600;
+        width: 100%;
+        margin-top: 10px;
+        transition: all .2s;
+    }
+    .auth-card .btn-danger:hover { background: #dc3545; color: #fff; }
+    .auth-card .form-control {
+        border-radius: 8px;
+        border: 1.5px solid #e0e0e0;
+        padding: 12px 14px;
+        font-size: 0.95rem;
+        transition: border-color .2s, box-shadow .2s;
+    }
+    .auth-card .form-control:focus {
+        border-color: #25d366;
+        box-shadow: 0 0 0 3px rgba(37,211,102,.15);
+    }
+    .auth-link {
+        color: #25d366;
+        font-weight: 600;
+        text-decoration: none;
+    }
+    .auth-link:hover { color: #1da851; text-decoration: underline; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="col-lg-5 col-md-5 auth-left d-none d-md-flex">
+        <div class="brand-name"><span>SERVI</span>MOS</div>
+        <p class="brand-tagline">Empresa de servicios generales en Popayán. Limpieza, cafetería, jardinería y más.</p>
+        <ul class="features">
+            <li><i class="fas fa-check-circle"></i> Personal calificado y comprometido</li>
+            <li><i class="fas fa-check-circle"></i> Atención para todos los sectores</li>
+            <li><i class="fas fa-check-circle"></i> Precios transparentes sin costos ocultos</li>
+            <li><i class="fas fa-check-circle"></i> Respaldo legal y prestaciones cubiertas</li>
+        </ul>
+    </div>
+    <div class="col-lg-7 col-md-7 col-12 auth-right">
+        <div class="auth-card">
+            <h2>Bienvenido</h2>
+            <p class="subtitle">Ingresa tus credenciales para continuar</p>
+
+            {% if form.errors %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-circle mr-2"></i>
+                Usuario o contraseña incorrectos. Inténtalo de nuevo.
+                <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+            </div>
+            {% endif %}
+
+            {% load crispy_forms_tags %}
+            <form method="post">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <button type="submit" class="btn btn-primary mt-2">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Iniciar sesión
+                </button>
+                <a href="{% url 'index' %}" class="btn btn-danger">
+                    <i class="fas fa-times mr-2"></i>Cancelar
+                </a>
+            </form>
+
+            <hr style="margin: 24px 0; border-color: #eee;">
+            <p class="text-center mb-0" style="color:#888; font-size:.9rem;">
+                ¿Aún no tienes cuenta?
+                <a href="{% url 'registrarse' %}" class="auth-link">Regístrate gratis</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

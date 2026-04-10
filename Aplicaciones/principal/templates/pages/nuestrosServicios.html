@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Nuestros Sectores{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="page-hero">
+    <img class="hero-bg" src='{% static "images/sector1.jpg" %}' alt="Sectores">
+    <div class="container hero-content">
+        <span class="section-tag">Cobertura integral</span>
+        <h1>Nuestros <span>sectores</span></h1>
+        <p>Aseo, desinfección y servicios generales para todo tipo de espacios. Escoge tu sector y conoce todo lo que ofrecemos.</p>
+    </div>
+</section>
+
+<!-- Grid de sectores -->
+<section class="py-5" style="background:#f8f9fa;">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="{% url 'sectorComercial' %}" style="text-decoration:none; color:inherit; display:block;">
+                    <div class="feature-card" style="overflow:hidden; padding:0; border-radius:16px;">
+                        <div style="position:relative; overflow:hidden; height:200px;">
+                            <img src='{% static "images/sector1.jpg" %}' alt="Comercial"
+                                 style="width:100%; height:100%; object-fit:cover; transition:transform .4s;">
+                            <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(26,26,46,.7) 0%, transparent 60%);"></div>
+                            <div style="position:absolute; bottom:16px; left:16px;">
+                                <span style="background:#25d366; color:#fff; font-size:.72rem; font-weight:700; padding:3px 12px; border-radius:50px;">SECTOR</span>
+                            </div>
+                        </div>
+                        <div style="padding:24px;">
+                            <div class="feature-icon fi-green" style="margin-bottom:14px;"><i class="fas fa-store"></i></div>
+                            <h5>Sector Comercial</h5>
+                            <p>Centros comerciales, plazoletas de comidas, tiendas y oficinas. Limpieza y desinfección con protocolo especializado.</p>
+                            <span style="color:#25d366; font-weight:600; font-size:.9rem;">Ver detalles <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="{% url 'sectorEducativo' %}" style="text-decoration:none; color:inherit; display:block;">
+                    <div class="feature-card" style="overflow:hidden; padding:0; border-radius:16px;">
+                        <div style="position:relative; overflow:hidden; height:200px;">
+                            <img src='{% static "images/sector2.jpg" %}' alt="Educativo"
+                                 style="width:100%; height:100%; object-fit:cover;">
+                            <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(26,26,46,.7) 0%, transparent 60%);"></div>
+                            <div style="position:absolute; bottom:16px; left:16px;">
+                                <span style="background:#25d366; color:#fff; font-size:.72rem; font-weight:700; padding:3px 12px; border-radius:50px;">SECTOR</span>
+                            </div>
+                        </div>
+                        <div style="padding:24px;">
+                            <div class="feature-icon fi-blue" style="margin-bottom:14px;"><i class="fas fa-graduation-cap"></i></div>
+                            <h5>Sector Educativo</h5>
+                            <p>Colegios, universidades e institutos. Aseo de aulas, laboratorios, baños y cafetería escolar.</p>
+                            <span style="color:#25d366; font-weight:600; font-size:.9rem;">Ver detalles <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="{% url 'sectorSalud' %}" style="text-decoration:none; color:inherit; display:block;">
+                    <div class="feature-card" style="overflow:hidden; padding:0; border-radius:16px;">
+                        <div style="position:relative; overflow:hidden; height:200px;">
+                            <img src='{% static "images/sector3.jpg" %}' alt="Salud"
+                                 style="width:100%; height:100%; object-fit:cover;">
+                            <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(26,26,46,.7) 0%, transparent 60%);"></div>
+                            <div style="position:absolute; bottom:16px; left:16px;">
+                                <span style="background:#25d366; color:#fff; font-size:.72rem; font-weight:700; padding:3px 12px; border-radius:50px;">SECTOR</span>
+                            </div>
+                        </div>
+                        <div style="padding:24px;">
+                            <div class="feature-icon fi-red" style="margin-bottom:14px;"><i class="fas fa-hospital"></i></div>
+                            <h5>Sector Salud</h5>
+                            <p>Hospitales, clínicas y centros médicos. Protocolos de bioseguridad y manejo de residuos hospitalarios.</p>
+                            <span style="color:#25d366; font-weight:600; font-size:.9rem;">Ver detalles <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="{% url 'sectorResidencial' %}" style="text-decoration:none; color:inherit; display:block;">
+                    <div class="feature-card" style="overflow:hidden; padding:0; border-radius:16px;">
+                        <div style="position:relative; overflow:hidden; height:200px;">
+                            <img src='{% static "images/sector4.jpg" %}' alt="Residencial"
+                                 style="width:100%; height:100%; object-fit:cover;">
+                            <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(26,26,46,.7) 0%, transparent 60%);"></div>
+                            <div style="position:absolute; bottom:16px; left:16px;">
+                                <span style="background:#25d366; color:#fff; font-size:.72rem; font-weight:700; padding:3px 12px; border-radius:50px;">SECTOR</span>
+                            </div>
+                        </div>
+                        <div style="padding:24px;">
+                            <div class="feature-icon fi-teal" style="margin-bottom:14px;"><i class="fas fa-home"></i></div>
+                            <h5>Sector Residencial</h5>
+                            <p>Unidades residenciales, conjuntos y apartamentos. Zonas comunes, jardines y mantenimiento.</p>
+                            <span style="color:#25d366; font-weight:600; font-size:.9rem;">Ver detalles <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="{% url 'sectorIndustrial' %}" style="text-decoration:none; color:inherit; display:block;">
+                    <div class="feature-card" style="overflow:hidden; padding:0; border-radius:16px;">
+                        <div style="position:relative; overflow:hidden; height:200px;">
+                            <img src='{% static "images/sector5.jpg" %}' alt="Industrial"
+                                 style="width:100%; height:100%; object-fit:cover;">
+                            <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(26,26,46,.7) 0%, transparent 60%);"></div>
+                            <div style="position:absolute; bottom:16px; left:16px;">
+                                <span style="background:#25d366; color:#fff; font-size:.72rem; font-weight:700; padding:3px 12px; border-radius:50px;">SECTOR</span>
+                            </div>
+                        </div>
+                        <div style="padding:24px;">
+                            <div class="feature-icon fi-orange" style="margin-bottom:14px;"><i class="fas fa-industry"></i></div>
+                            <h5>Sector Industrial</h5>
+                            <p>Plantas, bodegas y fábricas. Personal para limpieza, cafetería y servicios especializados.</p>
+                            <span style="color:#25d366; font-weight:600; font-size:.9rem;">Ver detalles <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="{% url 'sectorServicios' %}" style="text-decoration:none; color:inherit; display:block;">
+                    <div class="feature-card" style="overflow:hidden; padding:0; border-radius:16px;">
+                        <div style="position:relative; overflow:hidden; height:200px;">
+                            <img src='{% static "images/sector6.jpg" %}' alt="Servicios"
+                                 style="width:100%; height:100%; object-fit:cover;">
+                            <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(26,26,46,.7) 0%, transparent 60%);"></div>
+                            <div style="position:absolute; bottom:16px; left:16px;">
+                                <span style="background:#25d366; color:#fff; font-size:.72rem; font-weight:700; padding:3px 12px; border-radius:50px;">SECTOR</span>
+                            </div>
+                        </div>
+                        <div style="padding:24px;">
+                            <div class="feature-icon fi-purple" style="margin-bottom:14px;"><i class="fas fa-concierge-bell"></i></div>
+                            <h5>Sector Servicios</h5>
+                            <p>Clubs, gimnasios, aseguradoras y entidades financieras. Rutinas eficientes y personal idóneo.</p>
+                            <span style="color:#25d366; font-weight:600; font-size:.9rem;">Ver detalles <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip">
+    <div class="container">
+        <h2>¿Tu sector no aparece en la lista?</h2>
+        <p>Contáctanos y diseñamos un plan de servicios a la medida de tu necesidad.</p>
+        <a href="{% url 'cotizar' %}" class="btn-cta-white">
+            <i class="fas fa-paper-plane mr-2"></i>Cotizar ahora
+        </a>
+        <a href="https://wa.me/573028420156" target="_blank" class="btn-cta-outline">
+            <i class="fab fa-whatsapp mr-2"></i>Escribir por WhatsApp
+        </a>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Mi Perfil{% endblock %}
+
+{% block extra_head %}
+<style>
+    .profile-hero {
+        background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+        padding: 60px 0 100px;
+    }
+    .profile-hero .avatar {
+        width: 100px; height: 100px;
+        border-radius: 50%;
+        background: #25d366;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 2.4rem;
+        font-weight: 900;
+        color: #fff;
+        margin: 0 auto 16px;
+        border: 4px solid rgba(255,255,255,.2);
+    }
+    .profile-hero h2 { color: #fff; font-weight: 800; font-size: 1.6rem; margin-bottom: 4px; }
+    .profile-hero p  { color: rgba(255,255,255,.6); font-size: .9rem; }
+    .profile-body {
+        margin-top: -56px;
+        padding-bottom: 60px;
+    }
+    .info-card {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0,0,0,.08);
+        overflow: hidden;
+    }
+    .info-card .card-header-custom {
+        background: #f8f9fa;
+        border-bottom: 1px solid #eee;
+        padding: 20px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .info-card .card-header-custom h5 {
+        font-weight: 700;
+        color: #1a1a2e;
+        margin: 0;
+        font-size: 1rem;
+    }
+    .info-card .card-body-custom { padding: 28px; }
+    .info-row {
+        display: flex;
+        align-items: center;
+        padding: 14px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row .info-icon {
+        width: 38px; height: 38px;
+        border-radius: 10px;
+        background: rgba(37,211,102,.1);
+        color: #25d366;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1rem;
+        margin-right: 16px;
+        flex-shrink: 0;
+    }
+    .info-row .info-label {
+        font-size: .78rem;
+        color: #aaa;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        margin-bottom: 2px;
+    }
+    .info-row .info-value {
+        font-size: .97rem;
+        color: #1a1a2e;
+        font-weight: 600;
+    }
+    .info-row .info-value.empty { color: #bbb; font-weight: 400; font-style: italic; }
+    .btn-edit {
+        background: #1a1a2e;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 24px;
+        font-weight: 600;
+        font-size: .9rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: background .2s;
+    }
+    .btn-edit:hover { background: #25d366; color: #fff; text-decoration: none; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-hero text-center">
+    <div class="container">
+        <div class="avatar">{% if perfil.nombre %}{{ perfil.nombre|first|upper }}{% else %}{{ perfil.username|first|upper }}{% endif %}{% if perfil.apellidos %}{{ perfil.apellidos|first|upper }}{% endif %}</div>
+        <h2>{{ perfil.nombre }} {{ perfil.apellidos }}</h2>
+        <p><i class="fas fa-user mr-1"></i>@{{ perfil.username }}</p>
+    </div>
+</div>
+
+<div class="profile-body">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="info-card">
+                    <div class="card-header-custom">
+                        <h5><i class="fas fa-id-card mr-2" style="color:#25d366;"></i>Información personal</h5>
+                        <button class="btn-edit"><i class="fas fa-edit"></i>Editar</button>
+                    </div>
+                    <div class="card-body-custom">
+                        <div class="info-row">
+                            <div class="info-icon"><i class="fas fa-user"></i></div>
+                            <div>
+                                <div class="info-label">Nombres</div>
+                                <div class="info-value {% if not perfil.nombre %}empty{% endif %}">{{ perfil.nombre|default:"Sin registrar" }}</div>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon"><i class="fas fa-user-tag"></i></div>
+                            <div>
+                                <div class="info-label">Apellidos</div>
+                                <div class="info-value {% if not perfil.apellidos %}empty{% endif %}">{{ perfil.apellidos|default:"Sin registrar" }}</div>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon"><i class="fas fa-at"></i></div>
+                            <div>
+                                <div class="info-label">Usuario</div>
+                                <div class="info-value">{{ perfil.username }}</div>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                            <div>
+                                <div class="info-label">Teléfono</div>
+                                <div class="info-value {% if not perfil.telefono %}empty{% endif %}">{{ perfil.telefono|default:"Sin registrar" }}</div>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <div class="info-label">Correo electrónico</div>
+                                <div class="info-value {% if not perfil.email %}empty{% endif %}">{{ perfil.email|default:"Sin registrar" }}</div>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <div class="info-label">Dirección</div>
+                                <div class="info-value {% if not perfil.direccion %}empty{% endif %}">{{ perfil.direccion|default:"Sin registrar" }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

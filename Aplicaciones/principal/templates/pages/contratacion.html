@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Postulación Exitosa{% endblock %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-lg-1"></div>
+    <div class="col-lg-10">
+        <div class="card-body">
+            <center><h1>Su postulación ha sido exitosa</h1></center>
+            <br>
+            <center>
+                <p style="color:black">Señor(a),</p>
+                <p style="color:black">Gracias por querer pertenecer a la familia SERVIMOS. Le estaremos comunicando por su correo el proceso de su postulación.</p>
+                <a href="{% url 'index' %}" class="btn btn-primary">Volver al inicio</a>
+            </center>
+        </div>
+    </div>
+    <div class="col-lg-1"></div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,164 @@
+{% load static %}
+<html>
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type"/>
+<title>FACTURA CLIENTE</title>
+<style>
+    .img-invoice {
+        width: 50px;
+        text-align: center;
+        margin: 0 auto;
+    }
+
+    .head {
+        text-align: start;
+        text-transform: capitalize;
+    }
+
+        .head1 {
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+
+    #invoice thead tr th {
+        text-align: left;
+        border-bottom: 1px solid black;
+        border-top: 1px solid black;
+        padding-top: 5px;
+    }
+
+    #invoice thead tr {
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    #invoice tbody tr {
+        padding: 0;
+    }
+
+    .text-center{
+        text-align: center;
+    }
+
+
+</style>
+<body>
+<table class="head" style="font-size: 15px">
+    <tr>
+        <td><img src="" alt="logo" width="150" height="150">
+            <br><br>
+            <b>Nit: 3457273794837 </b><br>
+            <b>SERVIMOS</b><br>
+            <b>Direccion: Carrera 33 B N#17-04</b><br>
+            <b>Telefono: 3015566082 </b><br>
+			<b>Correo: servimospopayan@gmail.com</b>
+        </td>
+
+        <td>
+            <!-- Vacio -->
+        </td>
+
+        <br><br><br><br>
+        <td align="content" style="font-size: 15px">
+            <br><br><br><br><br>
+            <b>FACTURA:</b>00{{cotizacion.id}} <br>
+            <b>CLIENTE:</b> {{cotizacion.nombreCompleto}}<br>
+            <b>CORREO:</b> {{cotizacion.correo}} <br>
+            <b>CIUDAD: </b> {{cotizacion.ciudad}}<br>
+            <b>TELEFONO:</b> {{cotizacion.celular}} <br>
+            <b>DIRECCION:</b> {{cotizacion.direccion}}<br>
+        </td>
+    </tr>
+    <td>
+        <br><br><br>
+
+    </td>
+    <table id="invoice">
+        <thead class="thead-primary">
+        <tr style="font-size: 15px">
+            <th style="width: 20%;">Tipo del servicio</th>
+            <th style="width: 20%;">Sector</th>
+            <th style="width: 20%;"></th>
+            <th style="width: 20%;">Valor</th>
+        </tr>
+        </thead>
+        <tbody style="font-size: 15px">
+
+        <tr style="border-top: 1px solid black; padding-top:10px;">
+        <tr>
+            <td style="width: 40%;">
+                {% if cotizacion.tipoServicio == 1 %}
+                <p>Disinfección en baños y cocinas</p>
+                {%endif%}
+                {% if cotizacion.tipoServicio == 2 %}
+                <p>Desinfección en habitaciones y zonas comunes</p>
+                {%endif%}
+                {% if cotizacion.tipoServicio == 3 %}
+                <p>Lavado de loza</p>
+                {%endif%}
+                {% if cotizacion.tipoServicio == 4 %}
+                <p>Lavado de ropa</p>
+                {%endif%}
+                 {% if cotizacion.tipoServicio == 5 %}
+                <p>Planchado de ropa</p>
+                {%endif%}
+                 {% if cotizacion.tipoServicio == 6 %}
+                <p>Jardineria</p>
+                {%endif%}
+                 {% if cotizacion.tipoServicio == 7 %}
+                <p>Aseo y cafeteria</p>
+                {%endif%}
+                 {% if cotizacion.tipoServicio == 8 %}
+                <p>Aseo en centros comerciales</p>
+                {%endif%}
+
+            </td>
+            <td style="width: 40%;">
+                {% if cotizacion.sectores == 1 %}
+                <p>Sector comercial</p>
+                {%endif%}
+                {% if cotizacion.sectores == 2 %}
+                <p>Sector educativo</p>
+                {%endif%}
+                {% if cotizacion.sectores == 3 %}
+                <p>Sector salud</p>
+                {%endif%}
+                {% if cotizacion.sectores == 4 %}
+                <p>Sector residencial</p>
+                {%endif%}
+                {% if cotizacion.sectores == 5 %}
+                <p>Sector industrial</p>
+                {%endif%}
+                {% if cotizacion.sectores == 6 %}
+                <p>Sector de servicios</p>
+                {%endif%}
+
+                </td>
+            <td style="width: 40%;"></td>
+            <td style="width: 40%;"> $40000</td>
+        </tr>
+        <tr style="border-top: 1px solid black; padding-top:15px;">
+            <td><b>SUBTOTAL</b></td>
+            <td style="text-align: left"> $40000</td>
+        </tr>
+        <tr style="border-top: 1px solid black; padding-top:15px;">
+            <td><b>TOTAL A PAGAR</b></td>
+            <td style="text-align: left"> $40000</td>
+        </tr>
+        </tbody>
+    </table>
+<!--    <table style="margin-top: 250px;">-->
+<!--        <thead style="font-size: 15px">-->
+<!--        <tr>-->
+<!--            <th>**** GRACIAS POR SU COMPRA ****</th>-->
+<!--        </tr>-->
+<!--        <tr>-->
+
+<!--        </tr>-->
+<!--        </thead>-->
+<!--    </table>-->
+</table>
+</body>
+</html>
+
+

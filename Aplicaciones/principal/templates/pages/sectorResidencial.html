@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Sector Residencial{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <img class="hero-bg" src='{% static "images/sector4.jpg" %}' alt="Sector Residencial">
+    <div class="container hero-content">
+        <span class="section-tag">Sector residencial</span>
+        <h1>Tu hogar y conjunto, <span>siempre impecable</span></h1>
+        <p>Aseo de zonas comunes, jardinería y mantenimiento para unidades residenciales y conjuntos cerrados en Popayán.</p>
+        <div class="hero-badge"><i class="fas fa-home"></i> Conjuntos — Apartamentos — Unidades residenciales</div>
+    </div>
+</section>
+
+<section class="py-5" style="background:#f8f9fa;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <span class="section-tag">Lo que ofrecemos</span>
+                <h2 class="section-title mt-2">Servicio para el <span style="color:#25d366;">sector residencial</span></h2>
+                <p style="color:#555; line-height:1.9; font-size:.97rem;">
+                    Prestamos el servicio integral de aseo para zonas comunes utilizando productos amigables con el
+                    medio ambiente, basados en protocolos de limpieza y rutinas eficientes. Ponemos a su disposición
+                    personal para mantenimiento y jardinería.
+                </p>
+                <p style="color:#555; line-height:1.9; font-size:.97rem;">
+                    Nos preocupamos porque sus unidades residenciales cuenten con zonas comunes limpias, organizadas,
+                    libres de residuos y siempre listas para el buen uso y beneficio de los residentes.
+                </p>
+                <a href="{% url 'cotizar' %}" class="btn-cta-white mt-3 d-inline-block">
+                    <i class="fas fa-calculator mr-2"></i>Cotizar este servicio
+                </a>
+            </div>
+            <div class="col-lg-6">
+                <img src='{% static "images/sector4.jpg" %}' alt="Sector Residencial"
+                     style="width:100%; height:380px; object-fit:cover; border-radius:20px; box-shadow:0 12px 40px rgba(0,0,0,.12);">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-2"><span class="section-tag">Nuestros servicios</span></div>
+        <h2 class="section-title text-center">¿Qué incluye?</h2>
+        <p class="section-subtitle text-center">Todo para que tu conjunto residencial luzca siempre en orden</p>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-teal"><i class="fas fa-building"></i></div>
+                    <h5>Zonas comunes</h5>
+                    <p>Limpieza de pasillos, escaleras, lobbies, salones comunales y parqueaderos.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-green"><i class="fas fa-seedling"></i></div>
+                    <h5>Jardinería</h5>
+                    <p>Mantenimiento de jardines, zonas verdes, poda y cuidado de plantas ornamentales.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-blue"><i class="fas fa-tools"></i></div>
+                    <h5>Mantenimiento general</h5>
+                    <p>Pequeñas reparaciones, limpieza de fachadas y mantenimiento preventivo de instalaciones.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-orange"><i class="fas fa-leaf"></i></div>
+                    <h5>Productos eco-amigables</h5>
+                    <p>Usamos insumos que cumplen normas de protección del medio ambiente y maquinaria de alta calidad.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-purple"><i class="fas fa-swimmer"></i></div>
+                    <h5>Piscinas y zonas húmedas</h5>
+                    <p>Limpieza y mantenimiento de piscinas, jacuzzis y áreas húmedas del conjunto.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-red"><i class="fas fa-calendar-check"></i></div>
+                    <h5>Rutinas programadas</h5>
+                    <p>Cronograma de aseo ajustado a las necesidades del conjunto para garantizar continuidad.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-strip">
+    <div class="container">
+        <h2>¿Tu conjunto necesita este servicio?</h2>
+        <p>Solicita una cotización y diseñamos el plan ideal para tu comunidad residencial.</p>
+        <a href="{% url 'cotizar' %}" class="btn-cta-white"><i class="fas fa-paper-plane mr-2"></i>Cotizar ahora</a>
+        <a href="{% url 'nuestrosServicios' %}" class="btn-cta-outline"><i class="fas fa-arrow-left mr-2"></i>Ver otros sectores</a>
+    </div>
+</section>
+
+{% endblock %}

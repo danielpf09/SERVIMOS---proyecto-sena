@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Verificar Compra{% endblock %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-lg-1"></div>
+    <div class="col-lg-10">
+        <div class="card-body">
+            <center><h1>Su compra del servicio ha sido exitosa</h1></center>
+            <br>
+            <center>
+                <p style="color:black">Señor(a),</p>
+                <p style="color:black">Gracias por confiar en SERVIMOS. Le estaremos comunicando por su correo todo sobre su compra.</p>
+                <a href="{% url 'facturapdf' cotizacion.id %}" class="btn btn-primary">Descargar factura</a>
+            </center>
+        </div>
+    </div>
+    <div class="col-lg-1"></div>
+</div>
+
+{% endblock %}

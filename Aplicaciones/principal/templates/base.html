@@ -1,0 +1,505 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{% block title %}SERVIMOS{% endblock %}</title>
+    <link rel="icon" href='{% static "images/logo.ico" %}'>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Estilos del proyecto -->
+    <link href='{% static "css/style.css" %}' rel='stylesheet'>
+    <link href='{% static "css/cards.css" %}' rel='stylesheet'>
+    <link href='{% static "css/alerta.css" %}' rel='stylesheet'>
+
+    <!-- Navegación -->
+    <link rel="stylesheet" href='{% static "nav/fonts/icomoon/style.css" %}'>
+    <link rel="stylesheet" href='{% static "nav/css/owl.carousel.min.css" %}'>
+    <link rel="stylesheet" href='{% static "nav/css/bootstrap.min.css" %}'>
+    <link rel="stylesheet" href='{% static "nav/css/style.css" %}'>
+
+    <!-- Blogs -->
+    <link rel="stylesheet" href='{% static "blogs/styles/bootstrap4/bootstrap.min.css" %}'>
+    <link rel="stylesheet" href='{% static "blogs/styles/main_styles.css" %}'>
+
+    <!-- Fuentes e íconos -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/9040cf1f12.js" crossorigin="anonymous"></script>
+
+    <style>
+        /* ── WhatsApp flotante (esquina inferior derecha) ── */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+        }
+        .whatsapp-float a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 58px;
+            height: 58px;
+            background: #25d366;
+            border-radius: 50%;
+            box-shadow: 0 4px 16px rgba(37,211,102,.45);
+            transition: transform .2s, box-shadow .2s;
+            text-decoration: none;
+        }
+        .whatsapp-float a:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37,211,102,.6);
+        }
+        .whatsapp-float svg { fill: #fff; width: 30px; height: 30px; }
+
+        /* ── Footer moderno ── */
+        .footer-modern {
+            background: #1a1a2e;
+            color: #ccc;
+            padding: 56px 0 0;
+            font-size: 0.93rem;
+        }
+        .footer-modern .footer-brand h2 {
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+        .footer-modern .footer-brand h2 span { color: #25d366; }
+        .footer-modern .footer-brand p {
+            color: #aaa;
+            margin-top: 10px;
+            line-height: 1.7;
+        }
+        .footer-modern .social-icons { margin-top: 20px; }
+        .footer-modern .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+            color: #fff;
+            margin-right: 8px;
+            transition: background .2s, transform .2s;
+            font-size: 1rem;
+        }
+        .footer-modern .social-icons a:hover {
+            background: #25d366;
+            transform: translateY(-3px);
+        }
+        .footer-modern h5 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-modern ul { list-style: none; padding: 0; margin: 0; }
+        .footer-modern ul li { margin-bottom: 10px; }
+        .footer-modern ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color .2s, padding-left .2s;
+        }
+        .footer-modern ul li a:hover { color: #25d366; padding-left: 6px; }
+        .footer-modern .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 14px;
+            color: #aaa;
+        }
+        .footer-modern .contact-item i {
+            color: #25d366;
+            margin-right: 12px;
+            margin-top: 2px;
+            font-size: 1.1rem;
+            min-width: 18px;
+        }
+        .footer-divider {
+            border-top: 1px solid rgba(255,255,255,.08);
+            margin-top: 40px;
+        }
+        .footer-bottom {
+            padding: 18px 0;
+            background: #12122a;
+        }
+        .footer-bottom span, .footer-bottom a {
+            color: #888;
+            font-size: 0.85rem;
+        }
+        .footer-bottom a:hover { color: #25d366; }
+
+        /* ── Utilidades globales de páginas ── */
+        .section-tag {
+            display: inline-block;
+            background: rgba(37,211,102,.12);
+            color: #25d366;
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-weight: 800;
+            font-size: 2rem;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+        .section-subtitle { color: #888; margin-bottom: 48px; font-size: 1rem; }
+
+        /* Hero de página interior */
+        .page-hero {
+            position: relative;
+            min-height: 340px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+        }
+        .page-hero img.hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: .25;
+        }
+        .page-hero .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            padding: 60px 20px;
+        }
+        .page-hero .hero-content .section-tag { margin-bottom: 14px; }
+        .page-hero h1 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 900;
+            margin-bottom: 14px;
+            color: #fff;
+        }
+        .page-hero h1 span { color: #25d366; }
+        .page-hero p {
+            color: rgba(255,255,255,.75);
+            font-size: 1rem;
+            max-width: 560px;
+            line-height: 1.8;
+            margin: 0;
+        }
+        .page-hero .hero-badge {
+            background: rgba(37,211,102,.15);
+            border: 1px solid rgba(37,211,102,.4);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: .85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+        }
+        .page-hero .hero-badge i { color: #25d366; }
+
+        /* Feature cards */
+        .feature-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 4px 16px rgba(0,0,0,.06);
+            height: 100%;
+            transition: transform .2s;
+        }
+        .feature-card:hover { transform: translateY(-4px); }
+        .feature-card h5 { font-weight: 700; color: #1a1a2e; margin-bottom: 8px; font-size: .98rem; }
+        .feature-card p  { color: #888; font-size: .88rem; margin: 0; line-height: 1.7; }
+        .feature-icon {
+            width: 52px; height: 52px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 18px;
+            font-size: 1.4rem;
+        }
+        .fi-green  { background: rgba(37,211,102,.12); color: #25d366; }
+        .fi-blue   { background: rgba(15,52,96,.1);    color: #0f3460; }
+        .fi-orange { background: rgba(255,152,0,.12);  color: #ff9800; }
+        .fi-purple { background: rgba(103,58,183,.1);  color: #673ab7; }
+        .fi-red    { background: rgba(220,53,69,.1);   color: #dc3545; }
+        .fi-teal   { background: rgba(32,201,151,.12); color: #20c997; }
+
+        /* CTA strip */
+        .cta-strip {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            padding: 56px 0;
+            text-align: center;
+        }
+        .cta-strip h2 { color: #fff; font-weight: 800; font-size: 1.9rem; margin-bottom: 10px; }
+        .cta-strip p  { color: rgba(255,255,255,.7); margin-bottom: 28px; font-size: 1rem; }
+        .btn-cta-white {
+            background: #25d366;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 13px 32px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .btn-cta-white:hover {
+            color: #fff; text-decoration: none;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(37,211,102,.5);
+        }
+        .btn-cta-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255,255,255,.5);
+            border-radius: 50px;
+            padding: 13px 32px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: 12px;
+            transition: all .2s;
+        }
+        .btn-cta-outline:hover {
+            background: rgba(255,255,255,.1);
+            border-color: #fff;
+            color: #fff; text-decoration: none;
+        }
+    </style>
+
+    <!-- Scripts base -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src='{% static "libs/jquery-3.4.1.js" %}'></script>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- Barra superior -->
+<div class="top-bar">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-5">
+                <a href="#"><span class="mr-2 icon-envelope-open-o"></span>
+                    <span class="d-none d-md-inline-block">servimos@gmail.com</span></a>
+                <span class="mx-md-2 d-inline-block"></span>
+                <a href="#"><span class="mr-2 icon-phone"></span>
+                    <span class="d-none d-md-inline-block">57+ (302) 842 0156</span></a>
+            </div>
+            <div class="col-lg-5"></div>
+            {% if user.is_authenticated %}
+            <div class="col-lg-2 d-flex justify-content-end align-items-center">
+                <div class="dropdown">
+                    <button class="btn p-0 border-0 bg-transparent d-flex align-items-center gap-2"
+                            id="profileDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                            style="gap:8px; cursor:pointer;">
+                        <div style="width:32px;height:32px;border-radius:50%;background:#25d366;
+                                    display:flex;align-items:center;justify-content:center;
+                                    font-weight:800;font-size:.85rem;color:#fff;flex-shrink:0;">
+                            {{ user.username|first|upper }}
+                        </div>
+                        <span style="color:#333;font-size:.88rem;font-weight:600;">{{ user.username }}</span>
+                        <i class="fas fa-chevron-down" style="color:#aaa;font-size:.7rem;"></i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-right shadow-lg border-0"
+                         aria-labelledby="profileDropdown"
+                         style="border-radius:16px;min-width:220px;padding:0;overflow:hidden;margin-top:10px;">
+                        <!-- Cabecera -->
+                        <div style="background:linear-gradient(135deg,#1a1a2e,#0f3460);padding:20px;text-align:center;">
+                            <div style="width:52px;height:52px;border-radius:50%;background:#25d366;
+                                        display:flex;align-items:center;justify-content:center;
+                                        font-weight:900;font-size:1.3rem;color:#fff;margin:0 auto 10px;">
+                                {{ user.username|first|upper }}
+                            </div>
+                            <div style="color:#fff;font-weight:700;font-size:.95rem;">{{ user.username }}</div>
+                            <div style="color:rgba(255,255,255,.55);font-size:.78rem;">{{ user.email }}</div>
+                        </div>
+                        <!-- Opciones -->
+                        <div style="padding:8px 0;">
+                            <a href="{% url 'perfil' %}" class="dropdown-item d-flex align-items-center"
+                               style="gap:10px;padding:10px 18px;font-size:.88rem;color:#333;font-weight:500;">
+                                <i class="fas fa-user-circle" style="color:#25d366;width:16px;"></i>Mi perfil
+                            </a>
+                            <a href="{% url 'principal' %}" class="dropdown-item d-flex align-items-center"
+                               style="gap:10px;padding:10px 18px;font-size:.88rem;color:#333;font-weight:500;">
+                                <i class="fas fa-th-large" style="color:#25d366;width:16px;"></i>Panel principal
+                            </a>
+                            {% if user.is_superuser %}
+                            <a href="/admin/" class="dropdown-item d-flex align-items-center"
+                               style="gap:10px;padding:10px 18px;font-size:.88rem;color:#333;font-weight:500;">
+                                <i class="fas fa-cog" style="color:#25d366;width:16px;"></i>Administración
+                            </a>
+                            {% endif %}
+                            <div style="border-top:1px solid #f0f0f0;margin:6px 0;"></div>
+                            <a href="{% url 'salir' %}" class="dropdown-item d-flex align-items-center"
+                               style="gap:10px;padding:10px 18px;font-size:.88rem;color:#dc3545;font-weight:600;">
+                                <i class="fas fa-sign-out-alt" style="width:16px;"></i>Cerrar sesión
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Navegación principal -->
+<header class="site-navbar js-sticky-header site-navbar-target" role="banner">
+    <div class="container">
+        <div class="row align-items-center position-relative">
+            <div class="site-logo">
+                <a href="{% url 'index' %}" class="text-black"><span class="text-primary">Servimos</span></a>
+            </div>
+            <div class="col-12">
+                <nav class="site-navigation text-right ml-auto" role="navigation">
+                    <ul class="site-menu main-menu js-clone-nav ml-auto d-none d-lg-block">
+                        {% if user.is_authenticated %}
+                            <li><a href="{% url 'nuestrosServicios' %}" class="nav-link">Nuestros sectores</a></li>
+                            <li><a href="{% url 'servicios' %}" class="nav-link">Lista de servicios</a></li>
+                            <li><a href="{% url 'preguntas' %}" class="nav-link">Preguntas frecuentes</a></li>
+                            <li><a href="{% url 'gallery' %}" class="nav-link">Galería</a></li>
+                            {% if user.is_superuser %}
+                            <li><a href="/admin/" class="nav-link">Administración</a></li>
+                            {% endif %}
+                        {% else %}
+                            <li><a href="{% url 'quienesSomos' %}" class="nav-link">Quiénes somos</a></li>
+                            <li><a href="{% url 'preguntas' %}" class="nav-link">Preguntas frecuentes</a></li>
+                            <li><a href="{% url 'gallery' %}" class="nav-link">Galería</a></li>
+                            <li><a href="{% url 'login' %}" class="nav-link">Iniciar sesión</a></li>
+                            <li><a href="{% url 'registrarse' %}" class="nav-link">Registrarse</a></li>
+                        {% endif %}
+                        {% block nav_extra %}{% endblock %}
+                    </ul>
+                </nav>
+            </div>
+            <div class="toggle-button d-inline-block d-lg-none">
+                <a href="#" class="site-menu-toggle py-5 js-menu-toggle text-black">
+                    <span class="icon-menu h3"></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Contenido de cada página -->
+{% block content %}{% endblock %}
+
+<!-- WhatsApp flotante (esquina inferior derecha) -->
+<div class="whatsapp-float">
+    <a href="https://wa.me/573028420156?text=Hola%2C%20quiero%20información%20sobre%20sus%20servicios"
+       target="_blank" rel="noopener" title="Escríbenos por WhatsApp">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.737 5.469 2.027 7.77L0 32l8.489-2.001A15.938 15.938 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm8.322 22.513c-.344.967-2.003 1.85-2.745 1.967-.694.11-1.571.155-2.535-.16a22.97 22.97 0 01-2.296-.848c-4.04-1.748-6.68-5.814-6.882-6.083-.2-.27-1.63-2.164-1.63-4.129 0-1.964 1.03-2.93 1.394-3.33.364-.4.795-.5 1.06-.5.266 0 .531.003.764.014.245.012.573-.093.897.684.344.82 1.17 2.843 1.27 3.05.1.207.167.449.033.723-.133.274-.2.447-.398.688-.2.24-.42.537-.598.72-.2.206-.408.43-.176.844.232.414.1.655 2.06 2.81 1.416 1.556 2.59 2.037 2.963 2.27.374.232.59.194.808-.117.218-.31.932-1.088 1.18-1.462.25-.374.498-.312.84-.187.344.124 2.185 1.03 2.561 1.218.374.187.623.28.714.437.09.156.09.903-.254 1.87z"/>
+        </svg>
+    </a>
+</div>
+
+<!-- Footer moderno -->
+<footer class="footer-modern">
+    <div class="container">
+        <div class="row">
+
+            <!-- Columna 1: Marca -->
+            <div class="col-lg-4 col-md-6 mb-5">
+                <div class="footer-brand">
+                    <h2><span>SERVI</span>MOS</h2>
+                    <p>Empresa de servicios generales: limpieza profesional, personal para cafetería, jardinería y más. Atendemos Popayán y sus alrededores.</p>
+                </div>
+                <div class="social-icons">
+                    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/573028420156" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- Columna 2: Navegación -->
+            <div class="col-lg-2 col-md-6 mb-5 offset-lg-1">
+                <h5>Navegación</h5>
+                <ul>
+                    <li><a href="{% url 'index' %}">Inicio</a></li>
+                    <li><a href="{% url 'quienesSomos' %}">Quiénes somos</a></li>
+                    <li><a href="{% url 'nuestrosServicios' %}">Nuestros sectores</a></li>
+                    <li><a href="{% url 'servicios' %}">Lista de servicios</a></li>
+                    <li><a href="{% url 'preguntas' %}">Preguntas frecuentes</a></li>
+                    <li><a href="{% url 'gallery' %}">Galería</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 3: Sectores -->
+            <div class="col-lg-2 col-md-6 mb-5">
+                <h5>Sectores</h5>
+                <ul>
+                    <li><a href="{% url 'sectorComercial' %}">Comercial</a></li>
+                    <li><a href="{% url 'sectorEducativo' %}">Educativo</a></li>
+                    <li><a href="{% url 'sectorSalud' %}">Salud</a></li>
+                    <li><a href="{% url 'sectorResidencial' %}">Residencial</a></li>
+                    <li><a href="{% url 'sectorIndustrial' %}">Industrial</a></li>
+                    <li><a href="{% url 'sectorServicios' %}">Servicios</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 4: Contacto -->
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h5>Contacto</h5>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Cra. 3 #3-1, Popayán, Cauca, Colombia</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>(+57) 302 842 0156</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>servimospopayan@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Lunes a Viernes, 7 AM – 5 PM</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-left">
+                    <span>&copy; 2024 SERVIMOS. Todos los derechos reservados.</span>
+                </div>
+                <div class="col-md-6 text-center text-md-right mt-2 mt-md-0">
+                    <a href="{% url 'trabajaNosotros' %}">Trabaja con nosotros</a>
+                    <span class="mx-2">·</span>
+                    <a href="{% url 'cotizar' %}">Cotizar servicio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts finales -->
+<script src='{% static "js/jquery.min.js" %}'></script>
+<script src='{% static "js/jquery-ui.min.js" %}'></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Sector de Servicios{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <img class="hero-bg" src='{% static "images/sector6.jpg" %}' alt="Sector Servicios">
+    <div class="container hero-content">
+        <span class="section-tag">Sector servicios</span>
+        <h1>Aseo para <span>clubs, hoteles y financieras</span></h1>
+        <p>Rutinas eficientes y personal idóneo para clubs, gimnasios, aseguradoras y entidades financieras. Ambientes siempre limpios.</p>
+        <div class="hero-badge"><i class="fas fa-concierge-bell"></i> Clubs — Gimnasios — Entidades financieras</div>
+    </div>
+</section>
+
+<section class="py-5" style="background:#f8f9fa;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <span class="section-tag">Lo que ofrecemos</span>
+                <h2 class="section-title mt-2">Servicio para el <span style="color:#25d366;">sector servicios</span></h2>
+                <p style="color:#555; line-height:1.9; font-size:.97rem;">
+                    Nosotros entendemos que sus clientes son nuestros clientes. Nos enfocamos en los puntos clave:
+                    zonas comunes limpias y desinfectadas, sanitización de baños y mantenimiento de pisos,
+                    creando ambientes seguros para visitantes y colaboradores.
+                </p>
+                <p style="color:#555; line-height:1.9; font-size:.97rem;">
+                    Nuestra experiencia nos dice que si trabajamos bajo rutinas eficientes de aseo y con personal
+                    idóneo para realizar las tareas asignadas, garantizamos una correcta limpieza y desinfección
+                    de las áreas comunes bajo estrictos protocolos de asepsia con una frecuencia ininterrumpida.
+                </p>
+                <a href="{% url 'cotizar' %}" class="btn-cta-white mt-3 d-inline-block">
+                    <i class="fas fa-calculator mr-2"></i>Cotizar este servicio
+                </a>
+            </div>
+            <div class="col-lg-6">
+                <img src='{% static "images/sector6.jpg" %}' alt="Sector Servicios"
+                     style="width:100%; height:380px; object-fit:cover; border-radius:20px; box-shadow:0 12px 40px rgba(0,0,0,.12);">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-2"><span class="section-tag">Nuestros servicios</span></div>
+        <h2 class="section-title text-center">¿Qué incluye?</h2>
+        <p class="section-subtitle text-center">Soluciones para entidades que exigen imagen y limpieza impecable</p>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-purple"><i class="fas fa-dumbbell"></i></div>
+                    <h5>Clubs y gimnasios</h5>
+                    <p>Limpieza de equipos, vestieres, piscinas y zonas de ejercicio con productos especializados.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-blue"><i class="fas fa-university"></i></div>
+                    <h5>Entidades financieras</h5>
+                    <p>Aseo de oficinas, salas de espera y áreas de atención al cliente con discreción y profesionalismo.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-green"><i class="fas fa-sync-alt"></i></div>
+                    <h5>Frecuencia continua</h5>
+                    <p>Rutinas ininterrumpidas para que el espacio siempre esté limpio, sin importar el flujo de personas.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-teal"><i class="fas fa-restroom"></i></div>
+                    <h5>Sanitización de baños</h5>
+                    <p>Desinfección continua de baños con insumos de alta calidad y reposición permanente.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-orange"><i class="fas fa-shield-alt"></i></div>
+                    <h5>Protocolos de asepsia</h5>
+                    <p>Estrictos protocolos de limpieza y desinfección adaptados a cada tipo de espacio.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon fi-red"><i class="fas fa-handshake"></i></div>
+                    <h5>Servicio personalizado</h5>
+                    <p>Diseñamos el plan junto a ti para cubrir exactamente las necesidades de tu negocio.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-strip">
+    <div class="container">
+        <h2>¿Tu negocio necesita este servicio?</h2>
+        <p>Contáctanos y desarrollamos el plan de limpieza ideal para tu empresa.</p>
+        <a href="{% url 'cotizar' %}" class="btn-cta-white"><i class="fas fa-paper-plane mr-2"></i>Cotizar ahora</a>
+        <a href="{% url 'nuestrosServicios' %}" class="btn-cta-outline"><i class="fas fa-arrow-left mr-2"></i>Ver otros sectores</a>
+    </div>
+</section>
+
+{% endblock %}

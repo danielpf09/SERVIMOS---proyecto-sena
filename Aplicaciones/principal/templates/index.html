@@ -1,0 +1,525 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Inicio{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* ── Hero ── */
+    .hero {
+        position: relative;
+        min-height: 92vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background: #0f3460;
+    }
+    .hero-carousel {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+    }
+    .hero-carousel .carousel-item img {
+        width: 100%; height: 92vh;
+        object-fit: cover;
+        filter: brightness(.45);
+    }
+    .hero-overlay {
+        position: relative;
+        z-index: 2;
+        color: #fff;
+        padding: 0 20px;
+    }
+    .hero-overlay .badge-pill {
+        background: rgba(37,211,102,.2);
+        color: #25d366;
+        border: 1px solid #25d366;
+        font-size: .8rem;
+        letter-spacing: 1px;
+        padding: 6px 16px;
+        border-radius: 50px;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+    .hero-overlay h1 {
+        font-size: clamp(2.2rem, 5vw, 3.8rem);
+        font-weight: 900;
+        line-height: 1.2;
+        margin-bottom: 20px;
+    }
+    .hero-overlay h1 span { color: #25d366; }
+    .hero-overlay p {
+        font-size: 1.1rem;
+        color: rgba(255,255,255,.8);
+        max-width: 560px;
+        line-height: 1.8;
+        margin-bottom: 36px;
+    }
+    .hero-btn-group { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-hero-primary {
+        background: #25d366;
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        padding: 14px 34px;
+        font-weight: 700;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: transform .2s, box-shadow .2s;
+    }
+    .btn-hero-primary:hover {
+        color: #fff; text-decoration: none;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(37,211,102,.5);
+    }
+    .btn-hero-outline {
+        background: transparent;
+        color: #fff;
+        border: 2px solid rgba(255,255,255,.6);
+        border-radius: 50px;
+        padding: 14px 34px;
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: all .2s;
+    }
+    .btn-hero-outline:hover {
+        background: rgba(255,255,255,.1);
+        color: #fff; text-decoration: none;
+        border-color: #fff;
+    }
+    .hero-stats {
+        display: flex;
+        gap: 40px;
+        margin-top: 56px;
+        flex-wrap: wrap;
+    }
+    .hero-stats .stat strong {
+        display: block;
+        font-size: 2rem;
+        font-weight: 900;
+        color: #25d366;
+    }
+    .hero-stats .stat span { font-size: .85rem; color: rgba(255,255,255,.65); }
+
+    /* ── Sectores ── */
+    .section-title {
+        font-weight: 800;
+        font-size: 2rem;
+        color: #1a1a2e;
+        margin-bottom: 8px;
+    }
+    .section-subtitle { color: #888; margin-bottom: 48px; font-size: 1rem; }
+    .sector-card {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,.08);
+        transition: transform .3s, box-shadow .3s;
+        text-decoration: none;
+        display: block;
+        color: inherit;
+    }
+    .sector-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 36px rgba(0,0,0,.15);
+        text-decoration: none; color: inherit;
+    }
+    .sector-card img { width: 100%; height: 200px; object-fit: cover; }
+    .sector-card .sector-body {
+        padding: 20px;
+        background: #fff;
+    }
+    .sector-card .sector-icon {
+        width: 44px; height: 44px;
+        background: rgba(37,211,102,.12);
+        border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+        margin-bottom: 12px;
+    }
+    .sector-card .sector-icon i { color: #25d366; font-size: 1.2rem; }
+    .sector-card h5 { font-weight: 700; color: #1a1a2e; margin-bottom: 4px; font-size: 1rem; }
+    .sector-card p { color: #888; font-size: .85rem; margin: 0; }
+
+    /* ── Por qué elegirnos ── */
+    .why-section { background: #f8f9fa; }
+    .feature-icon {
+        width: 64px; height: 64px;
+        border-radius: 16px;
+        display: flex; align-items: center; justify-content: center;
+        margin-bottom: 20px;
+        font-size: 1.6rem;
+    }
+    .feature-icon.green  { background: rgba(37,211,102,.12); color: #25d366; }
+    .feature-icon.blue   { background: rgba(15,52,96,.1);    color: #0f3460; }
+    .feature-icon.orange { background: rgba(255,152,0,.12);  color: #ff9800; }
+    .feature-icon.purple { background: rgba(103,58,183,.1);  color: #673ab7; }
+    .feature-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 32px 28px;
+        box-shadow: 0 4px 16px rgba(0,0,0,.06);
+        height: 100%;
+        transition: transform .2s;
+    }
+    .feature-card:hover { transform: translateY(-4px); }
+    .feature-card h5 { font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+    .feature-card p  { color: #888; font-size: .9rem; margin: 0; line-height: 1.7; }
+
+    /* ── Ofertas ── */
+    .oferta-card {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,.07);
+        transition: transform .2s;
+    }
+    .oferta-card:hover { transform: translateY(-4px); }
+    .oferta-card img { width: 100%; height: 200px; object-fit: cover; }
+    .oferta-card .card-body { padding: 24px; }
+    .oferta-card .badge-sector {
+        background: rgba(37,211,102,.12);
+        color: #1da851;
+        font-size: .75rem;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-weight: 600;
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+    .oferta-card h5 { font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+    .oferta-card .precio { color: #25d366; font-weight: 800; font-size: 1.1rem; }
+    .btn-postular {
+        background: #1a1a2e;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 9px 22px;
+        font-weight: 600;
+        font-size: .9rem;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 14px;
+        transition: background .2s;
+    }
+    .btn-postular:hover { background: #25d366; color: #fff; text-decoration: none; }
+
+    /* ── Blogs ── */
+    .blog-card {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,.07);
+        transition: transform .2s;
+        display: flex;
+        height: 100%;
+    }
+    .blog-card:hover { transform: translateY(-4px); }
+    .blog-card img { width: 140px; object-fit: cover; flex-shrink: 0; }
+    .blog-card .blog-body { padding: 20px; display: flex; flex-direction: column; justify-content: center; }
+    .blog-card .blog-num {
+        font-size: .75rem; font-weight: 800;
+        color: #25d366; letter-spacing: 1px;
+        margin-bottom: 6px;
+    }
+    .blog-card h6 { font-weight: 700; color: #1a1a2e; margin-bottom: 8px; font-size: .95rem; }
+    .blog-card p  { color: #888; font-size: .83rem; margin: 0; line-height: 1.6;
+                    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .blog-card a { text-decoration: none; color: inherit; }
+
+    /* ── Mapa ── */
+    .map-section { background: #1a1a2e; }
+    .map-section .map-info strong { color: #25d366; }
+    .map-section .map-info p { color: #ccc; font-size: .95rem; margin-bottom: 10px; }
+    .map-section h3 { color: #fff; font-weight: 800; font-size: 1.8rem; margin-bottom: 28px; }
+    .map-section iframe { border-radius: 16px; }
+
+    .section-tag {
+        display: inline-block;
+        background: rgba(37,211,102,.12);
+        color: #25d366;
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 5px 14px;
+        border-radius: 50px;
+        margin-bottom: 12px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+    <div class="hero-carousel w-100 h-100">
+        <div id="heroCarousel" class="carousel slide h-100" data-ride="carousel">
+            <div class="carousel-inner h-100">
+                <div class="carousel-item active h-100">
+                    <img src='{% static "images/carrusel-limpieza.jpg" %}' alt="Limpieza 1">
+                </div>
+                <div class="carousel-item h-100">
+                    <img src='{% static "images/carrusel-limpieza2.jpg" %}' alt="Limpieza 2">
+                </div>
+                <div class="carousel-item h-100">
+                    <img src='{% static "images/carrusel-limpieza3.jpg" %}' alt="Limpieza 3">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container hero-overlay">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="badge-pill">Popayán, Cauca — Colombia</div>
+                <h1>Servicios generales<br>con <span>calidad</span> y compromiso</h1>
+                <p>Limpieza profesional, personal para cafetería, jardinería y más. Atendemos empresas, colegios, clínicas y hogares en toda la región.</p>
+                <div class="hero-btn-group">
+                    <a href="{% url 'cotizar' %}" class="btn-hero-primary">
+                        <i class="fas fa-calculator mr-2"></i>Cotizar servicio
+                    </a>
+                    <a href="{% url 'nuestrosServicios' %}" class="btn-hero-outline">
+                        Conocer servicios
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><strong>6+</strong><span>Sectores atendidos</span></div>
+                    <div class="stat"><strong>100%</strong><span>Personal calificado</span></div>
+                    <div class="stat"><strong>5★</strong><span>Satisfacción garantizada</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ SECTORES ══ -->
+<section class="py-5 mt-2">
+    <div class="container">
+        <div class="text-center mb-2">
+            <span class="section-tag">Lo que hacemos</span>
+        </div>
+        <h2 class="section-title text-center">Nuestros sectores</h2>
+        <p class="section-subtitle text-center">Cobertura integral para todo tipo de espacios y empresas</p>
+        <div class="row">
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <a href="{% url 'sectorComercial' %}" class="sector-card">
+                    <img src='{% static "images/sector1.jpg" %}' alt="Comercial">
+                    <div class="sector-body">
+                        <div class="sector-icon"><i class="fas fa-store"></i></div>
+                        <h5>Comercial</h5>
+                        <p>Tiendas y oficinas</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <a href="{% url 'sectorEducativo' %}" class="sector-card">
+                    <img src='{% static "images/sector2.jpg" %}' alt="Educativo">
+                    <div class="sector-body">
+                        <div class="sector-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h5>Educativo</h5>
+                        <p>Colegios y universidades</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <a href="{% url 'sectorSalud' %}" class="sector-card">
+                    <img src='{% static "images/sector3.jpg" %}' alt="Salud">
+                    <div class="sector-body">
+                        <div class="sector-icon"><i class="fas fa-hospital"></i></div>
+                        <h5>Salud</h5>
+                        <p>Clínicas y hospitales</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <a href="{% url 'sectorResidencial' %}" class="sector-card">
+                    <img src='{% static "images/sector4.jpg" %}' alt="Residencial">
+                    <div class="sector-body">
+                        <div class="sector-icon"><i class="fas fa-home"></i></div>
+                        <h5>Residencial</h5>
+                        <p>Casas y apartamentos</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <a href="{% url 'sectorIndustrial' %}" class="sector-card">
+                    <img src='{% static "images/sector5.jpg" %}' alt="Industrial">
+                    <div class="sector-body">
+                        <div class="sector-icon"><i class="fas fa-industry"></i></div>
+                        <h5>Industrial</h5>
+                        <p>Plantas y bodegas</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <a href="{% url 'sectorServicios' %}" class="sector-card">
+                    <img src='{% static "images/sector6.jpg" %}' alt="Servicios">
+                    <div class="sector-body">
+                        <div class="sector-icon"><i class="fas fa-concierge-bell"></i></div>
+                        <h5>Servicios</h5>
+                        <p>Hoteles y restaurantes</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ POR QUÉ ELEGIRNOS ══ -->
+<section class="why-section py-5">
+    <div class="container">
+        <div class="text-center mb-2">
+            <span class="section-tag">Por qué elegirnos</span>
+        </div>
+        <h2 class="section-title text-center">Nuestros servicios</h2>
+        <p class="section-subtitle text-center">Todo lo que necesitas para mantener tu espacio impecable</p>
+        <div class="row">
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon green"><i class="fas fa-users"></i></div>
+                    <h5>Personal calificado</h5>
+                    <p>Equipo entrenado, con prestaciones sociales cubiertas y comprometido con la calidad.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon blue"><i class="fas fa-shield-alt"></i></div>
+                    <h5>Garantías incluidas</h5>
+                    <p>Cumplimiento en tiempos y resultados. Si algo no queda bien, lo repetimos sin costo.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon orange"><i class="fas fa-tag"></i></div>
+                    <h5>Sin costos ocultos</h5>
+                    <p>Cotización clara con IVA y parafiscales incluidos. Lo que ves es lo que pagas.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon purple"><i class="fas fa-headset"></i></div>
+                    <h5>Atención personalizada</h5>
+                    <p>Te asesoramos por WhatsApp, formulario o teléfono para encontrar el mejor plan.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ OFERTAS DE EMPLEO ══ -->
+{% if ofertas %}
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-2">
+            <span class="section-tag">Únete al equipo</span>
+        </div>
+        <h2 class="section-title text-center">Ofertas de empleo</h2>
+        <p class="section-subtitle text-center">¿Te interesa alguna oferta? ¡Postúlate y haz parte de la familia SERVIMOS!</p>
+        <div class="row">
+            {% for oferta in ofertas %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="oferta-card card">
+                    <img src="{{ oferta.imagen.url }}" alt="{{ oferta.titulo }}">
+                    <div class="card-body">
+                        <span class="badge-sector">Oferta laboral</span>
+                        <h5>{{ oferta.titulo }}</h5>
+                        <p style="color:#888; font-size:.88rem; margin-bottom:6px;">
+                            <i class="fas fa-map-marker-alt mr-1" style="color:#25d366"></i>{{ oferta.empresaCiudad }}
+                        </p>
+                        <div class="precio">{{ oferta.precio }}</div>
+                        <p style="color:#888; font-size:.85rem; margin-top:10px;">{{ oferta.requisitos }}</p>
+                        {% if user.is_authenticated %}
+                        <a href="#" class="btn-postular">
+                            <i class="fas fa-paper-plane mr-1"></i>Postularme
+                        </a>
+                        {% else %}
+                        <a href="#loginModal" data-toggle="modal" class="btn-postular">
+                            <i class="fas fa-lock mr-1"></i>Ver más
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if not user.is_authenticated %}
+<div id="loginModal" class="modal fade" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0" style="border-radius:16px; overflow:hidden;">
+            <div class="modal-header border-0" style="background:#1a1a2e; padding:28px 28px 16px;">
+                <h5 class="modal-title text-white font-weight-bold">Inicia sesión para continuar</h5>
+                <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body text-center py-4">
+                <i class="fas fa-user-circle" style="font-size:3.5rem; color:#25d366; margin-bottom:14px; display:block;"></i>
+                <p style="color:#666;">Para postularte a esta oferta necesitas tener una cuenta en SERVIMOS.</p>
+            </div>
+            <div class="modal-footer border-0 d-flex" style="gap:10px; padding:16px 24px 24px;">
+                <a href="{% url 'login' %}" class="btn flex-fill" style="background:#25d366; color:#fff; border-radius:8px; font-weight:600;">
+                    Iniciar sesión
+                </a>
+                <a href="{% url 'registrarse' %}" class="btn flex-fill" style="background:#1a1a2e; color:#fff; border-radius:8px; font-weight:600;">
+                    Registrarme
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- ══ BLOGS ══ -->
+{% if blog %}
+<section class="why-section py-5">
+    <div class="container">
+        <div class="text-center mb-2">
+            <span class="section-tag">Contenido útil</span>
+        </div>
+        <h2 class="section-title text-center">Blogs de interés</h2>
+        <p class="section-subtitle text-center">Consejos y novedades del mundo del aseo y servicios generales</p>
+        <div class="row">
+            {% for articulo in blog %}
+            <div class="col-lg-6 mb-4">
+                <a href="{% url 'articulo1' articulo.id %}" class="blog-card">
+                    <img src="{{ articulo.imagen.url }}" alt="{{ articulo.titulo }}">
+                    <div class="blog-body">
+                        <div class="blog-num">ARTÍCULO 0{{ articulo.id }}</div>
+                        <h6>{{ articulo.titulo }}</h6>
+                        <p>{{ articulo.texto }}</p>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ══ MAPA ══ -->
+<section class="map-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-4 mb-4 mb-lg-0 map-info">
+                <span class="section-tag">Encuéntranos</span>
+                <h3 class="mt-2">Visítanos en Popayán</h3>
+                <p><strong><i class="fas fa-map-marker-alt mr-2"></i>Dirección:</strong><br>Cra. 3 #3-1, Popayán, Cauca</p>
+                <p><strong><i class="fas fa-phone mr-2"></i>Teléfono:</strong><br>(+57) 302 842 0156</p>
+                <p><strong><i class="fas fa-clock mr-2"></i>Horario:</strong><br>Lunes a viernes, 7 AM – 5 PM</p>
+                <a href="https://wa.me/573028420156" target="_blank" class="btn-hero-primary mt-3 d-inline-block">
+                    <i class="fab fa-whatsapp mr-2"></i>Escríbenos
+                </a>
+            </div>
+            <div class="col-lg-8">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3986.1964221675835!2d-76.6040436739929!3d2.4415299031026536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e30030589955553%3A0xd69716d2be93c1df!2sSENA%20Centro%20De%20Comercio%20Y%20Servicios!5e0!3m2!1ses!2sco!4v1595978410771!5m2!1ses!2sco"
+                    width="100%" height="420" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

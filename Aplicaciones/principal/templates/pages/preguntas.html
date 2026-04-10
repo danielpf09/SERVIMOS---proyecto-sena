@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Preguntas Frecuentes{% endblock %}
+
+{% block content %}
+
+<center><img style="width:100%; max-height:700px; object-fit:cover;" src='{% static "images/herramientas.jpg" %}'></center>
+
+<div class="container">
+    <div class="row py-5">
+        <div class="col-lg-10 mx-auto text-center">
+            <h2 style="color:black;">Preguntas frecuentes</h2>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div id="accordionExample" class="accordion shadow">
+                {% for pregunta in preguntas %}
+                <div class="card">
+                    <div id="heading{{ pregunta.id }}" class="card-header bg-white shadow-sm border-0">
+                        <h6 class="mb-0 font-weight-bold">
+                            <a href="#" data-toggle="collapse" data-target="#collapse{{ pregunta.id }}"
+                               aria-expanded="true" class="d-block position-relative text-dark text-uppercase collapsible-link py-2">
+                                {{ pregunta.titulo }}
+                            </a>
+                        </h6>
+                    </div>
+                    <div id="collapse{{ pregunta.id }}" class="collapse show" data-parent="#accordionExample">
+                        <div class="card-body p-5">
+                            <p style="color:black;" class="font-weight-light m-0">{{ pregunta.texto }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

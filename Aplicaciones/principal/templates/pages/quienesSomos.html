@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Quiénes Somos{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="page-hero">
+    <img class="hero-bg" src='{% static "images/aseo4.jpg" %}' alt="Quiénes somos">
+    <div class="container hero-content">
+        <span class="section-tag">La empresa</span>
+        <h1>Quiénes <span>somos</span></h1>
+        <p>Empresa de servicios generales comprometida con la calidad, el medio ambiente y el bienestar de nuestros clientes en Popayán y sus alrededores.</p>
+    </div>
+</section>
+
+<!-- Misión / Visión / Valores -->
+<section class="py-5" style="background:#f8f9fa;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="feature-card text-center">
+                    <div class="feature-icon fi-green mx-auto"><i class="fas fa-bullseye"></i></div>
+                    <h5>Misión</h5>
+                    <p>Prestar servicios generales de limpieza, cafetería y jardinería con altos estándares de calidad, personal calificado y compromiso total con nuestros clientes.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card text-center">
+                    <div class="feature-icon fi-blue mx-auto"><i class="fas fa-eye"></i></div>
+                    <h5>Visión</h5>
+                    <p>Ser la empresa de servicios generales líder en el Cauca, reconocida por la excelencia, la confianza y el impacto positivo en cada espacio que atendemos.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card text-center">
+                    <div class="feature-icon fi-orange mx-auto"><i class="fas fa-heart"></i></div>
+                    <h5>Valores</h5>
+                    <p>Calidad, honestidad, respeto por el medio ambiente, compromiso con nuestros colaboradores y orientación permanente al servicio al cliente.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quiénes somos - descripción -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <span class="section-tag">Nuestra historia</span>
+                <h2 class="section-title mt-2">Una empresa con propósito</h2>
+                <p style="color:#555; line-height:1.9; font-size:.98rem;">
+                    SERVIMOS es una empresa que presta servicios generales como limpieza general, personal para cafetería,
+                    jardinería y demás necesidades que tengan las entidades de salud, gubernamentales, oficinas,
+                    supermercados y hogares en la ciudad de Popayán y sus alrededores.
+                </p>
+                <p style="color:#555; line-height:1.9; font-size:.98rem;">
+                    Brindamos calidad laboral y un excelente compromiso de nuestros colaboradores y directores, avalados
+                    por las certificaciones ISO en los diferentes campos de limpieza, servicios auxiliares, mantenimiento,
+                    entre otros.
+                </p>
+                <p style="color:#555; line-height:1.9; font-size:.98rem;">
+                    Contamos con las capacidades y nuestro personal comprometido con la sociedad, la cultura y la
+                    protección al medio ambiente.
+                </p>
+                <a href="{% url 'cotizar' %}" class="btn-cta-white mt-3 d-inline-block">
+                    <i class="fas fa-calculator mr-2"></i>Cotizar servicio
+                </a>
+            </div>
+            <div class="col-lg-6">
+                <img src='{% static "images/aseo4.jpg" %}' alt="Equipo SERVIMOS"
+                     style="width:100%; border-radius:20px; box-shadow:0 12px 40px rgba(0,0,0,.12); object-fit:cover; height:400px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section style="background:#1a1a2e; padding:56px 0;">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-6 col-md-3 mb-4 mb-md-0">
+                <div style="font-size:2.6rem; font-weight:900; color:#25d366;">6+</div>
+                <div style="color:#aaa; font-size:.9rem;">Sectores atendidos</div>
+            </div>
+            <div class="col-6 col-md-3 mb-4 mb-md-0">
+                <div style="font-size:2.6rem; font-weight:900; color:#25d366;">100%</div>
+                <div style="color:#aaa; font-size:.9rem;">Personal calificado</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div style="font-size:2.6rem; font-weight:900; color:#25d366;">ISO</div>
+                <div style="color:#aaa; font-size:.9rem;">Certificados</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div style="font-size:2.6rem; font-weight:900; color:#25d366;">24h</div>
+                <div style="color:#aaa; font-size:.9rem;">Tiempo de respuesta</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip">
+    <div class="container">
+        <h2>¿Listo para contratar nuestros servicios?</h2>
+        <p>Contáctanos y recibe una cotización personalizada sin compromiso.</p>
+        <a href="{% url 'cotizar' %}" class="btn-cta-white">
+            <i class="fas fa-paper-plane mr-2"></i>Solicitar cotización
+        </a>
+        <a href="https://wa.me/573028420156" target="_blank" class="btn-cta-outline">
+            <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+        </a>
+    </div>
+</section>
+
+{% endblock %}

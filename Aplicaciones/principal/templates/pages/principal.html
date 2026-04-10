@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SERVIMOS - Panel Principal{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* ── Hero dashboard ── */
+    .dash-hero {
+        background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+        padding: 56px 0 72px;
+        position: relative;
+        overflow: hidden;
+    }
+    .dash-hero::before {
+        content: '';
+        position: absolute;
+        top: -80px; right: -80px;
+        width: 400px; height: 400px;
+        background: rgba(37,211,102,.06);
+        border-radius: 50%;
+    }
+    .dash-hero .greeting {
+        color: rgba(255,255,255,.65);
+        font-size: .95rem;
+        margin-bottom: 6px;
+    }
+    .dash-hero h1 {
+        color: #fff;
+        font-weight: 900;
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        margin-bottom: 10px;
+    }
+    .dash-hero h1 span { color: #25d366; }
+    .dash-hero p { color: rgba(255,255,255,.65); font-size: .97rem; margin: 0; }
+
+    /* Quick links */
+    .quick-link {
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.1);
+        border-radius: 12px;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #fff;
+        text-decoration: none;
+        transition: all .2s;
+        font-size: .9rem;
+        font-weight: 600;
+    }
+    .quick-link:hover {
+        background: rgba(37,211,102,.15);
+        border-color: rgba(37,211,102,.4);
+        color: #fff; text-decoration: none;
+        transform: translateY(-2px);
+    }
+    .quick-link i { color: #25d366; font-size: 1.1rem; width: 20px; text-align: center; }
+
+    /* Sector cards */
+    .sector-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #f8f9fa;
+        border: 1.5px solid #eee;
+        border-radius: 50px;
+        padding: 10px 20px;
+        font-size: .88rem;
+        font-weight: 600;
+        color: #1a1a2e;
+        text-decoration: none;
+        transition: all .2s;
+        margin: 6px;
+    }
+    .sector-pill:hover {
+        background: #1a1a2e;
+        border-color: #1a1a2e;
+        color: #fff; text-decoration: none;
+    }
+    .sector-pill i { color: #25d366; }
+
+    /* Oferta cards */
+    .oferta-card {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,.07);
+        transition: transform .2s;
+        height: 100%;
+    }
+    .oferta-card:hover { transform: translateY(-4px); }
+    .oferta-card img { width: 100%; height: 180px; object-fit: cover; }
+    .oferta-card .card-body { padding: 20px; }
+    .oferta-card .badge-sector {
+        background: rgba(37,211,102,.12); color: #1da851;
+        font-size: .72rem; padding: 3px 12px; border-radius: 50px;
+        font-weight: 700; display: inline-block; margin-bottom: 10px;
+    }
+    .oferta-card h5 { font-weight: 700; color: #1a1a2e; font-size: .97rem; margin-bottom: 4px; }
+    .oferta-card .precio { color: #25d366; font-weight: 800; font-size: 1.05rem; }
+    .btn-ver {
+        display: inline-block; margin-top: 12px;
+        background: #1a1a2e; color: #fff;
+        border-radius: 8px; padding: 8px 20px;
+        font-size: .85rem; font-weight: 600;
+        text-decoration: none; transition: background .2s;
+    }
+    .btn-ver:hover { background: #25d366; color: #fff; text-decoration: none; }
+
+    /* Blog cards */
+    .blog-mini {
+        display: flex; gap: 14px; align-items: flex-start;
+        padding: 16px 0; border-bottom: 1px solid #f0f0f0;
+    }
+    .blog-mini:last-child { border-bottom: none; }
+    .blog-mini img { width: 80px; height: 80px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+    .blog-mini .blog-num { font-size: .72rem; font-weight: 800; color: #25d366; letter-spacing: 1px; }
+    .blog-mini h6 { font-weight: 700; color: #1a1a2e; font-size: .88rem; margin: 4px 0 4px; }
+    .blog-mini p { color: #888; font-size: .8rem; margin: 0; line-height: 1.5;
+                   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .blog-mini a { text-decoration: none; color: inherit; }
+
+    /* Cotizar inline */
+    .cotizar-inline {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0,0,0,.07);
+        padding: 36px;
+    }
+    .cotizar-inline .form-control {
+        border-radius: 10px; border: 1.5px solid #e0e0e0;
+        padding: 10px 14px; font-size: .92rem;
+        transition: border-color .2s, box-shadow .2s;
+    }
+    .cotizar-inline .form-control:focus {
+        border-color: #25d366;
+        box-shadow: 0 0 0 3px rgba(37,211,102,.12);
+    }
+    .btn-submit-green {
+        background: linear-gradient(135deg, #25d366, #1da851);
+        border: none; border-radius: 10px;
+        padding: 12px 30px; font-weight: 700;
+        font-size: .97rem; color: #fff; width: 100%; margin-top: 6px;
+        transition: transform .2s, box-shadow .2s;
+    }
+    .btn-submit-green:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(37,211,102,.4);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ── Hero / Saludo ── -->
+<section class="dash-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7 mb-4 mb-lg-0">
+                <p class="greeting"><i class="fas fa-hand-wave mr-1"></i>Bienvenido de nuevo</p>
+                <h1>Hola, <span>{{ request.user.username }}</span></h1>
+                <p>Desde aquí puedes explorar nuestros servicios, cotizar y consultar ofertas laborales disponibles.</p>
+            </div>
+            <div class="col-lg-5">
+                <div class="row g-2">
+                    <div class="col-6">
+                        <a href="{% url 'nuestrosServicios' %}" class="quick-link">
+                            <i class="fas fa-th-large"></i>Sectores
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="{% url 'servicios' %}" class="quick-link">
+                            <i class="fas fa-list-ul"></i>Servicios
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="{% url 'cotizar' %}" class="quick-link">
+                            <i class="fas fa-calculator"></i>Cotizar
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="{% url 'perfil' %}" class="quick-link">
+                            <i class="fas fa-user-circle"></i>Mi perfil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Sectores rápidos ── -->
+<section class="py-4" style="background:#f8f9fa;">
+    <div class="container text-center">
+        <span class="section-tag">Acceso directo</span>
+        <h2 class="section-title mt-2 mb-2">Nuestros sectores</h2>
+        <p class="section-subtitle">Haz clic en tu sector para ver todos los servicios disponibles</p>
+        <div>
+            <a href="{% url 'sectorComercial' %}" class="sector-pill"><i class="fas fa-store"></i>Comercial</a>
+            <a href="{% url 'sectorEducativo' %}" class="sector-pill"><i class="fas fa-graduation-cap"></i>Educativo</a>
+            <a href="{% url 'sectorSalud' %}" class="sector-pill"><i class="fas fa-hospital"></i>Salud</a>
+            <a href="{% url 'sectorResidencial' %}" class="sector-pill"><i class="fas fa-home"></i>Residencial</a>
+            <a href="{% url 'sectorIndustrial' %}" class="sector-pill"><i class="fas fa-industry"></i>Industrial</a>
+            <a href="{% url 'sectorServicios' %}" class="sector-pill"><i class="fas fa-concierge-bell"></i>Servicios</a>
+        </div>
+    </div>
+</section>
+
+<!-- ── Ofertas + Cotizar ── -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+
+            <!-- Ofertas de empleo -->
+            <div class="col-lg-7 mb-4 mb-lg-0">
+                <span class="section-tag">Únete al equipo</span>
+                <h2 class="section-title mt-2 mb-4">Ofertas de empleo</h2>
+                {% if ofertas %}
+                <div class="row">
+                    {% for oferta in ofertas %}
+                    <div class="col-md-6 mb-4">
+                        <div class="oferta-card card">
+                            <img src="{{ oferta.imagen.url }}" alt="{{ oferta.titulo }}">
+                            <div class="card-body">
+                                <span class="badge-sector">Oferta laboral</span>
+                                <h5>{{ oferta.titulo }}</h5>
+                                <p style="color:#888; font-size:.83rem; margin-bottom:4px;">
+                                    <i class="fas fa-map-marker-alt mr-1" style="color:#25d366;"></i>{{ oferta.empresaCiudad }}
+                                </p>
+                                <div class="precio">{{ oferta.precio }}</div>
+                                <a href="{% url 'ofertas' oferta.id %}" class="btn-ver">
+                                    <i class="fas fa-eye mr-1"></i>Ver más
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-5" style="color:#aaa;">
+                    <i class="fas fa-briefcase" style="font-size:3rem; margin-bottom:14px; display:block;"></i>
+                    <p>No hay ofertas disponibles en este momento.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Cotizar servicio -->
+            <div class="col-lg-5">
+                <span class="section-tag">Servicio rápido</span>
+                <h2 class="section-title mt-2 mb-4">Cotiza tu servicio</h2>
+                <div class="cotizar-inline">
+                    <p style="color:#888; font-size:.88rem; margin-bottom:22px;">
+                        <i class="fas fa-info-circle mr-1" style="color:#25d366;"></i>
+                        Cotiza con al menos 24 horas de anticipación. Solo para servicios, no para empleo.
+                    </p>
+                    {% load crispy_forms_tags %}
+                    <form method="POST">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <button type="submit" class="btn btn-submit-green">
+                            <i class="fas fa-paper-plane mr-2"></i>Enviar solicitud
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ── Blogs ── -->
+{% if blog %}
+<section class="py-5" style="background:#f8f9fa;">
+    <div class="container">
+        <span class="section-tag">Contenido útil</span>
+        <h2 class="section-title mt-2 mb-4">Blogs de interés</h2>
+        <div class="row">
+            <div class="col-lg-8">
+                {% for articulo in blog %}
+                <a href="{% url 'articulo1' articulo.id %}" class="blog-mini d-flex" style="text-decoration:none;">
+                    <img src="{{ articulo.imagen.url }}" alt="{{ articulo.titulo }}">
+                    <div>
+                        <div class="blog-num">ARTÍCULO 0{{ articulo.id }}</div>
+                        <h6>{{ articulo.titulo }}</h6>
+                        <p>{{ articulo.texto }}</p>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            <div class="col-lg-4 d-none d-lg-flex align-items-center justify-content-center">
+                <div class="text-center" style="padding:32px; background:#fff; border-radius:16px; box-shadow:0 4px 16px rgba(0,0,0,.06);">
+                    <i class="fas fa-headset" style="font-size:3rem; color:#25d366; margin-bottom:14px; display:block;"></i>
+                    <h5 style="font-weight:800; color:#1a1a2e; margin-bottom:8px;">¿Necesitas ayuda?</h5>
+                    <p style="color:#888; font-size:.85rem; margin-bottom:18px;">Contáctanos por WhatsApp o teléfono.</p>
+                    <a href="https://wa.me/573028420156" target="_blank" class="btn-cta-white" style="font-size:.88rem;">
+                        <i class="fab fa-whatsapp mr-2"></i>Escribir ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ── Mapa ── -->
+<section style="background:#1a1a2e; padding:56px 0;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-4 mb-4 mb-lg-0">
+                <span class="section-tag">Encuéntranos</span>
+                <h3 style="color:#fff; font-weight:800; font-size:1.6rem; margin:16px 0 20px;">Nuestra ubicación</h3>
+                <p style="color:#ccc; font-size:.92rem; margin-bottom:10px;"><strong style="color:#25d366;"><i class="fas fa-map-marker-alt mr-2"></i>Dirección:</strong><br>Cra. 3 #3-1, Popayán, Cauca</p>
+                <p style="color:#ccc; font-size:.92rem; margin-bottom:10px;"><strong style="color:#25d366;"><i class="fas fa-phone mr-2"></i>Teléfono:</strong><br>(+57) 302 842 0156</p>
+                <p style="color:#ccc; font-size:.92rem;"><strong style="color:#25d366;"><i class="fas fa-clock mr-2"></i>Horario:</strong><br>Lunes a viernes, 7 AM – 5 PM</p>
+            </div>
+            <div class="col-lg-8">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3986.1964221675835!2d-76.6040436739929!3d2.4415299031026536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e30030589955553%3A0xd69716d2be93c1df!2sSENA%20Centro%20De%20Comercio%20Y%20Servicios!5e0!3m2!1ses!2sco!4v1595978410771!5m2!1ses!2sco"
+                    width="100%" height="380" frameborder="0"
+                    style="border:0; border-radius:16px;" allowfullscreen="" aria-hidden="false" tabindex="0">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
